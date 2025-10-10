@@ -1,12 +1,209 @@
-h1{
-   color:maroon;
+/* Global Reset and Typography */
+body {
+    font-family: 'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    line-height: 1.6;
+    color: #333; /* Darker base text color */
 }
-.post{
-    background-color: blanchedalmond;
+
+/* .body - Applied to <body> for main wrapper */
+.body {
+    background-color: #f0f2f5; /* Light, modern application background */
+    padding: 30px 20px;
+    min-height: 100vh; /* Ensure full page height */
 }
-.user{
-    font-style: italic;
+
+/* Main Content Container for Centering */
+.main-container {
+    max-width: 800px;
+    margin: 0 auto; /* Center the content */
+    padding: 20px;
 }
-.body{
-    background-color:white;
+
+/* h1 - Title Styling (Applies to all pages) */
+h1 {
+    color: #1a202c; /* Strong, dark title color */
+    font-size: 2.2em;
+    font-weight: 800;
+    border-bottom: 3px solid #e2e8f0;
+    padding-bottom: 15px;
+    margin-bottom: 30px;
+    letter-spacing: -0.5px;
 }
+
+/* Override for the user-specified maroon color for H1 if desired */
+/* h1.maroon-title { color: #800000; } */
+
+
+/* ====================================
+   POST LIST STYLES (.post)
+   ==================================== */
+
+/* .post - Card Styling */
+.post {
+    background-color: #ffffff; 
+    padding: 25px;
+    margin-bottom: 20px;
+    border-radius: 12px; /* Smoother rounded corners */
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08); /* Distinct shadow */
+    transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+    border-left: 5px solid #4299e1; /* Accent color on the left */
+}
+
+.post:hover {
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+    transform: translateY(-2px);
+}
+
+/* .user - Username Styling */
+.user {
+    font-style: italic; /* From user CSS */
+    font-size: 1em;
+    font-weight: 600;
+    color: #4a5568; /* Darker grey for authorship */
+    margin-bottom: 8px;
+    display: block;
+    text-transform: lowercase; /* Clean look */
+}
+
+/* Post Content */
+.post > p, .post > h4 {
+    font-size: 1.1em;
+    color: #2d3748;
+    line-height: 1.5;
+    margin-bottom: 15px;
+}
+
+/* ====================================
+   ACTION LINKS & BUTTONS
+   ==================================== */
+
+/* Styling for the action links (Grouped actions) */
+.actions {
+    border-top: 1px solid #ebf4ff;
+    padding-top: 15px;
+    margin-top: 10px;
+}
+
+a {
+    margin-right: 20px;
+    text-decoration: none;
+    color: #4299e1; /* Primary Blue */
+    font-weight: 500;
+    transition: color 0.2s;
+}
+
+a:hover {
+    color: #2b6cb0;
+    text-decoration: underline;
+}
+
+/* General Button Styling (Applies to submit buttons) */
+button, .create-new-link {
+    display: inline-block;
+    padding: 10px 20px;
+    background-color: #4299e1; /* Primary Blue */
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 4px 6px rgba(66, 153, 225, 0.4);
+    transition: background-color 0.2s, box-shadow 0.2s;
+    text-align: center;
+}
+
+button:hover, .create-new-link:hover {
+    background-color: #2b6cb0;
+    box-shadow: 0 6px 8px rgba(66, 153, 225, 0.5);
+    text-decoration: none;
+}
+
+/* Delete Button Overrides */
+form button[type="submit"] {
+    background: none;
+    padding: 0;
+    box-shadow: none;
+    color: #e53e3e; /* Standard delete/warning red */
+    text-decoration: underline;
+    font-weight: 500;
+}
+
+form button[type="submit"]:hover {
+    color: #c53030;
+    background: none;
+    box-shadow: none;
+}
+
+
+/* ====================================
+   FORM STYLES (new.ejs and edit.ejs)
+   ==================================== */
+
+form {
+    background-color: #ffffff;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    max-width: 500px;
+    margin-top: 20px;
+}
+
+input[type="text"], textarea {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 15px;
+    border: 1px solid #cbd5e0;
+    border-radius: 6px;
+    box-sizing: border-box;
+    font-size: 1em;
+    resize: vertical;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+input:focus, textarea:focus {
+    border-color: #4299e1;
+    box-shadow: 0 0 0 3px rgba(66, 153, 225, 0.2);
+    outline: none;
+}
+
+/* Specific button style for forms to match the primary button look */
+form button[type="submit"] {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    text-decoration: none; /* Override underline for form buttons */
+    margin-top: 10px;
+    background-color: #48bb78; /* Green submit color */
+    box-shadow: 0 4px 6px rgba(72, 187, 120, 0.4);
+    color: white;
+}
+
+form button[type="submit"]:hover {
+    background-color: #38a169;
+    box-shadow: 0 6px 8px rgba(72, 187, 120, 0.5);
+    color: white;
+}
+
+/* Separator styling for form elements */
+.form-separator {
+    margin: 15px 0;
+}
+
+/* ====================================
+   SHOW PAGE STYLES
+   ==================================== */
+
+.post-detail-info {
+    font-size: 0.9em;
+    color: #718096;
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 1px dashed #e2e8f0;
+}
+
+.post-detail-info p {
+    margin: 5px 0;
+}
+
+/* .body is already styled for layout */
